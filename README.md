@@ -33,3 +33,11 @@ Activate the virtual environment before installing dependencies. Internet access
 
 ## Results
 Run the notebook or dashboard to calculate results from the original dataset. No empirical results are claimed before execution.
+
+## Advanced analysis
+- RFM: percentile scores from 1 to 5, with higher scores representing more recent, frequent and valuable customers. Ties may create unequal groups. Segment rules are illustrative business heuristics.
+- Classical ANOVA, median-centered Levene and Kruskal–Wallis tests compare ticket values across frequency segments. ANOVA is exploratory when assumptions fail; Kruskal–Wallis does not directly test means. No causal interpretation or confirmatory multiple-testing claim is made.
+- Held-out residual plots diagnose the raw OLS model, before the nonnegative prediction clipping used in the performance report.
+
+## Reproduce real-data results
+Run `python -m scripts.run_analysis` to generate `reports/results.json`. The [Real data analysis workflow](https://github.com/larif01/customer-statistical-analysis/actions/workflows/analysis.yml) also generates a downloadable aggregate JSON artifact. Results are not committed automatically.
