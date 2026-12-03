@@ -1,0 +1,26 @@
+name: Real data analysis
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - '.github/workflows/analysis.yml'
+      - 'requirements.txt'
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.run_analysis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: statistical-results
+          path: reports/results.json
